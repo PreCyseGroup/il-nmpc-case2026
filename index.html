@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IL Predictive Tracking Controller | IEEE CASE 2026</title>
+    <meta
+      name="description"
+      content="Project page for a real-time affordable predictive trajectory tracking controller for differential drive robots via imitation learning, accepted at IEEE CASE 2026."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <nav class="topbar" aria-label="Page navigation">
+      <a href="#abstract">Abstract</a>
+      <a href="#video">Video</a>
+      <a href="#results">Results</a>
+      <a href="#funding">Funding</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <p class="venue">IEEE CASE 2026</p>
+        <h1>A Real-Time Affordable Predictive Trajectory Tracking Controller for Differential Drive Robots via Imitation Learning</h1>
+        <p class="authors">
+          <a href="https://suryaprakashrajkumar.github.io/">Suryaprakash Rajkumar</a>
+          <a href="https://users.encs.concordia.ca/~wlucia/index.html">Walter Lucia</a>
+        </p>
+        <p class="affiliation">
+          Concordia Institute for Information Systems Engineering, Concordia University<br>
+          Predictive Cyber-Physical System Security Group (PreCySe)
+        </p>
+        <div class="links" aria-label="Paper resources">
+          <a href="https://www.youtube.com/watch?v=T4VOH2IDhcE">Video</a>
+          <a href="https://github.com/PreCyseGroup/IL-NMPC-Controller">Code</a>
+          <a href="#bibtex">BibTeX</a>
+        </div>
+      </section>
+
+      <section class="teaser">
+        <img src="assets/system-architecture.png" alt="Overview of expert rollouts, offline policy training, and real-time deployment">
+        <p>
+          Expert long-horizon NMPC rollouts are distilled into a lightweight imitation policy for real-time deployment on differential-drive robots.
+        </p>
+      </section>
+
+      <section id="abstract" class="content-section">
+        <h2>Abstract</h2>
+        <p>
+          Nonlinear Model Predictive Control (NMPC) achieves high-accuracy trajectory tracking for mobile robots but is often too computationally demanding for resource-constrained platforms. We present a learning-based predictive tracking controller that imitates an expert NMPC policy to achieve real-time performance on differential-drive robots. Our approach combines (a) state-perturbation augmentation with relative-error states to enrich the expert dataset and (b) a lightweight neural architecture based on 1-D convolutions with residual blocks and a physics-aware loss informed by robot kinematics. Expert state-action pairs are collected in a high-fidelity, physics-enabled simulator. Finally, we evaluate the resulting policy in a real-time experiment using a Quanser QBOT differential-drive platform, demonstrating tracking accuracy comparable to NMPC while significantly reducing computation time.
+        </p>
+      </section>
+
+      <section id="video" class="content-section">
+        <h2>Video</h2>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/T4VOH2IDhcE"
+            title="IL-NMPC controller real-time experiment video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </section>
+
+      <section id="results" class="content-section">
+        <h2>Real-Time Results</h2>
+        <figure class="single-figure">
+          <img src="assets/realtime-results.png" alt="Real-time experiment results on the Quanser QBOT platform">
+          <figcaption>Real-time QBOT experiment: performed trajectory, control inputs, and tracking errors.</figcaption>
+        </figure>
+        <div class="tables">
+          <table>
+            <caption>Position Tracking Error on QBOT Platform</caption>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>MSE [m²]</th>
+                <th>ISE [m²]</th>
+                <th>IAE [m]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>LMPC N=7</td><td>0.1058</td><td>8.4829</td><td>24.6028</td></tr>
+              <tr><td>NMPC N=2</td><td>0.0506</td><td>2.4376</td><td>10.0803</td></tr>
+              <tr><td>IL N=20</td><td>0.0169</td><td>0.8133</td><td>4.3281</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Onboard Computation Time</caption>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Average [s]</th>
+                <th>Maximum [s]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>LMPC N=7</td><td>0.0159</td><td>0.1050</td></tr>
+              <tr><td>NMPC N=2</td><td>0.0163</td><td>0.0356</td></tr>
+              <tr><td>IL N=20 CPU</td><td>0.0013953</td><td>0.001955</td></tr>
+              <tr><td>IL N=20 GPU</td><td>0.0009955</td><td>0.001394</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="funding" class="content-section">
+        <h2>Funding</h2>
+        <p>
+          This work was supported in part by the Natural Sciences and Engineering Research Council of Canada (NSERC), by Fonds de recherche du Québec (FRQNT), and by the National Cybersecurity Consortium (NCC).
+        </p>
+        <div class="logo-row" aria-label="Funding agencies">
+          <a href="https://www.nserc-crsng.gc.ca/" aria-label="Natural Sciences and Engineering Research Council of Canada">
+            <img src="assets/logo-nserc.png" alt="NSERC logo">
+          </a>
+          <a href="https://frq.gouv.qc.ca/en/nature-and-technologies/" aria-label="Fonds de recherche du Québec - Nature et technologies">
+            <img src="assets/logo-frqnt.png" alt="FRQNT logo">
+          </a>
+          <a href="https://ncc-cnc.ca/" aria-label="National Cybersecurity Consortium">
+            <img src="assets/logo-ncc.svg" alt="National Cybersecurity Consortium logo">
+          </a>
+          <a href="https://www.concordia.ca/" aria-label="Concordia University">
+            <img src="assets/logo-concordia.png" alt="Concordia University logo">
+          </a>
+          <a href="https://www.concordia.ca/ginacody.html" aria-label="Gina Cody School of Engineering and Computer Science">
+            <img src="assets/logo-gina-cody.png" alt="Gina Cody School of Engineering and Computer Science logo">
+          </a>
+        </div>
+      </section>
+
+      <section id="bibtex" class="content-section">
+        <h2>BibTeX</h2>
+        <pre><code>@inproceedings{rajkumar2026ilnmpc,
+  title = {A Real-Time Affordable Predictive Trajectory Tracking Controller for Differential Drive Robots via Imitation Learning},
+  author = {Rajkumar, Suryaprakash and Lucia, Walter},
+  booktitle = {Proceedings of the IEEE International Conference on Automation Science and Engineering (CASE)},
+  year = {2026}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        This project page follows the simple academic layout style of
+        <a href="https://nerfies.github.io/">Nerfies</a>.
+      </p>
+    </footer>
+  </body>
+</html>
